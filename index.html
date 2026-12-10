@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS GAMING — La Enciclopedia Definitiva de Videojuegos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani para toque gamer -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        gamer: {
+                            950: '#07090e',
+                            900: '#0d111a',
+                            800: '#151c2c',
+                            700: '#1f293d',
+                            accent: '#6366f1',
+                            neon: '#06b6d4',
+                            pink: '#ec4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos personalizados mínimos para efectos de cristal y scrollbar */
+        body {
+            background-color: #07090e;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d111a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        .glass-panel {
+            background: rgba(21, 28, 44, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .card-glow:hover {
+            box-shadow: 0 12px 30px -10px rgba(99, 102, 241, 0.35), 0 0 15px rgba(6, 182, 212, 0.15);
+            border-color: rgba(99, 102, 241, 0.45);
+        }
+
+        .hero-bg {
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 35%),
+                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.12), transparent 35%),
+                linear-gradient(to bottom, #0d111a, #07090e);
+        }
+
+        /* Animación de entrada de modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.96) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Navbar Superior -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetAllFilters()">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-gamepad text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-2xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-cyan-300">
+                        NEXUS<span class="text-indigo-400">PEDIA</span>
+                    </span>
+                    <span class="hidden sm:block text-[10px] uppercase tracking-widest text-slate-400 -mt-1">Archivo Histórico Gamer</span>
+                </div>
+            </div>
+
+            <!-- Botón de Favoritos y Stats rápidas -->
+            <div class="flex items-center gap-3">
+                <button id="favFilterBtn" onclick="toggleFavoritesFilter()"
+                    class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 transition-all cursor-pointer">
+                    <i id="favFilterIcon" class="fa-regular fa-heart text-pink-500"></i>
+                    <span class="hidden sm:inline">Mis Favoritos</span>
+                    <span id="favCountBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-pink-500/20 text-pink-400">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section & Estadísticas -->
+    <section class="hero-bg border-b border-slate-800/60 pt-10 pb-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4">
+                    <i class="fa-solid fa-database"></i> Base de Datos Completa • 22 Franquicias Legendarias
+                </div>
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4">
+                    Enciclopedia Definitiva de los <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-cyan-300 to-emerald-300">Videojuegos</span>
+                </h1>
+                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+                    Explora la historia, mecánicas, entregas clave, personajes emblemáticos y legado cultural de las sagas que definieron la industria del entretenimiento interactivo.
+                </p>
+            </div>
+
+            <!-- Tarjetas de Estadísticas Generales -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-display font-bold text-white" id="statTotalGames">22</div>
+                        <div class="text-xs text-slate-400 font-medium">Sagas Documentadas</div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-display font-bold text-white">1980 — 2026</div>
+                        <div class="text-xs text-slate-400 font-medium">Décadas de Historia</div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-display font-bold text-white">+4.5 Mil M</div>
+                        <div class="text-xs text-slate-400 font-medium">Copias y Jugadores</div>
+                    </div>
+                </div>
+                <div class="glass-panel rounded-2xl p-4 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-display font-bold text-white">5 Ecosistemas</div>
+                        <div class="text-xs text-slate-400 font-medium">Consolas, PC y Móvil</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Panel de Búsqueda y Filtros -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="glass-panel rounded-2xl p-5 mb-8 shadow-xl">
+            <!-- Barra de búsqueda -->
+            <div class="relative mb-5">
+                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                </div>
+                <input type="text" id="searchInput" oninput="applyFilters()"
+                    placeholder="Buscar por juego (ej. Zelda, Fortnite, LEGO Star Wars), estudio (Nintendo, Epic...) o palabra clave..."
+                    class="w-full pl-11 pr-10 py-3.5 bg-gamer-900/90 border border-slate-700/80 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all text-sm sm:text-base">
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-white cursor-pointer">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Filtros por Categoría / Género -->
+            <div class="mb-4">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">
+                    <i class="fa-solid fa-tags mr-1 text-indigo-400"></i> Filtrar por Género
+                </span>
+                <div id="genreFilters" class="flex flex-wrap gap-2">
+                    <!-- Se rellena dinámicamente con JS -->
+                </div>
+            </div>
+
+            <!-- Filtros por Plataforma y Contador -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-slate-800/80">
+                <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+                        <i class="fa-solid fa-tv mr-1 text-cyan-400"></i> Filtrar por Plataforma
+                    </span>
+                    <div id="platformFilters" class="flex flex-wrap gap-2">
+                        <!-- Se rellena dinámicamente con JS -->
+                    </div>
+                </div>
+
+                <!-- Contador dinámico y botón de limpiar -->
+                <div class="flex items-center justify-between md:justify-end gap-4 bg-gamer-900/70 px-4 py-2.5 rounded-xl border border-slate-800">
+                    <div class="text-sm text-slate-300">
+                        Mostrando <span id="visibleCount" class="font-bold text-cyan-400 text-base">22</span> de <span id="totalCount" class="font-semibold text-white">22</span> títulos
+                    </div>
+                    <button onclick="resetAllFilters()" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 underline underline-offset-2 cursor-pointer">
+                        Restablecer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cuadrícula de Videojuegos -->
+        <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Las tarjetas se inyectan aquí mediante JS -->
+        </div>
+
+        <!-- Estado Vacío (Sin resultados) -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 glass-panel rounded-3xl my-6">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-ghost"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-2">No se encontraron videojuegos</h3>
+            <p class="text-slate-400 max-w-md mx-auto mb-6 text-sm">
+                Ningún título coincide con tu búsqueda o la combinación actual de filtros de género, plataforma o favoritos.
+            </p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors cursor-pointer">
+                Ver todos los videojuegos
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-gamer-900/60 mt-16 py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-gamepad text-indigo-400"></i>
+                <span class="font-display font-bold text-white tracking-wide">NEXUSPEDIA</span>
+                <span>• Enciclopedia Interactiva de Videojuegos</span>
+            </div>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                Todas las marcas, personajes y títulos pertenecen a sus respectivos desarrolladores y editores.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal Detallado de Videojuego -->
+    <div id="gameModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-start sm:items-center justify-center" onclick="closeModalOnBackdrop(event)">
+        <div id="modalContent" class="modal-animate relative w-full max-w-4xl bg-gamer-900 border border-slate-700/90 rounded-3xl shadow-2xl overflow-hidden my-auto">
+            <!-- El contenido del modal se genera dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Notificación Toast (Sin usar alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-panel border-indigo-500/40 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium text-white">
+            <i id="toastIcon" class="fa-solid fa-heart text-pink-500"></i>
+            <span id="toastMessage">Añadido a favoritos</span>
+        </div>
+    </div>
+
+    <!-- Base de Datos Completa y Lógica de Aplicación -->
+    <script>
+        /**
+         * BASE DE DATOS EXHAUSTIVA DE VIDEOJUEGOS Y FRANQUICIAS
+         * Incluye los 20 títulos solicitados (desglosando los 3 juegos de LEGO para mayor riqueza enciclopédica).
+         */
+        const gamesDatabase = [
+            {
+                id: "animal-crossing",
+                title: "Animal Crossing",
+                year: 2001,
+                developer: "Nintendo EAD / Nintendo EPD",
+                publisher: "Nintendo",
+                genre: "Simulación/Sandbox",
+                subgenre: "Simulación de Vida Social",
+                platforms: ["Nintendo"],
+                platformDetails: "Nintendo 64, GameCube, DS, Wii, 3DS, Switch, Móvil",
+                gradient: "from-emerald-500 to-teal-700",
+                accentColor: "text-emerald-400",
+                icon: "fa-leaf",
+                sales: "+78 Millones de copias",
+                summary: "Un fenómeno de simulación social en tiempo real donde el jugador se muda a un pueblo o isla desierta habitada por animales antropomórficos, construyendo su hogar y comunidad sin presiones ni objetivos lineales.",
+                history: "Creado por Katsuya Eguchi basándose en la sensación de mudarse a una nueva ciudad lejos de familia y amigos. Debutó en Japón como 'Dōbutsu no Mori' para Nintendo 64 en 2001 y conquistó Occidente en GameCube. En 2020, 'New Horizons' se convirtió en un fenómeno cultural global al servir como refugio social virtual durante el confinamiento mundial.",
+                mechanics: [
+                    "Reloj sincronizado en tiempo real con las estaciones, clima y festividades del mundo real.",
+                    "Recolección de recursos: pesca, caza de insectos, excavación de fósiles y tala de madera.",
+                    "Decoración integral de interiores y exteriores, incluyendo terraformación completa de islas.",
+                    "Economía basada en Bayas, hipotecas sin intereses con Tom Nook y mercado de nabos."
+                ],
+                modes: "Un jugador local, multijugador cooperativo en la misma consola y visitas en línea de hasta 8 jugadores simultáneos a islas de amigos.",
+                keyEntries: [
+                    "Animal Crossing (2001 - GameCube): El clásico original con juegos de NES desbloqueables.",
+                    "Wild World (2005 - DS) & New Leaf (2012 - 3DS): Introdujo el rol de alcalde y el multijugador portátil.",
+                    "Animal Crossing: New Horizons (2020 - Switch): Más de 45 millones de copias vendidas y creación total de islas."
+                ],
+                characters: ["Tom Nook", "Canela (Isabelle)", "Totakeke (K.K. Slider)", "Tendo y Nendo", "Sócrates"],
+                trivia: "En la versión original japonesa existían santuarios y elementos culturales exclusivos que Nintendo of America tuvo que reescribir y rediseñar por completo para su lanzamiento occidental."
+            },
+            {
+                id: "mario-kart",
+                title: "Mario Kart",
+                year: 1992,
+                developer: "Nintendo EAD / Nintendo EPD",
+                publisher: "Nintendo",
+                genre: "Arcade/Clásicos",
+                subgenre: "Carreras Arcade / Karting",
+                platforms: ["Nintendo", "Móvil"],
+                platformDetails: "SNES, N64, GBA, GC, DS, Wii, 3DS, Wii U, Switch, iOS/Android",
+                gradient: "from-red-500 to-amber-500",
+                accentColor: "text-red-400",
+                icon: "fa-flag-checkered",
+                sales: "+189 Millones de copias",
+                summary: "La franquicia de carreras arcade más exitosa de la historia. Combina conducción accesible con circuitos temáticos del Reino Champiñón y objetos caóticos que equilibran la competición hasta la última curva.",
+                history: "Nació en Super Nintendo como un experimento de Shigeru Miyamoto y Tadashi Sugiyama para crear un juego de carreras multijugador de F-Zero con personajes de Mario. Inventó todo un subgénero ('kart racers') y ha sido el título más vendido en casi todas las consolas de Nintendo.",
+                mechanics: [
+                    "Sistema de derrape (Drift) con mini-turbos de varios niveles de carga.",
+                    "Cajas de objetos aleatorias (Caparazón Azul, Rayo, Estrella, Plátano) que favorecen a los rezagados.",
+                    "Personalización de karts, motos, quads, neumáticos y alas delta.",
+                    "Conducción antigravedad, tramos submarinos y planeo aéreo."
+                ],
+                modes: "Grand Prix (50cc a 200cc y Modo Espejo), Contrarreloj, Modo Batalla (Globos, Bob-ombs, Monedas) y Multijugador Online de hasta 12 jugadores.",
+                keyEntries: [
+                    "Super Mario Kart (1992 - SNES): Pionero con gráficos Mode 7.",
+                    "Mario Kart 64 (1996) & Mario Kart Wii (2008): Saltos al 3D y control por movimiento.",
+                    "Mario Kart 8 Deluxe (2017 - Switch): El juego más vendido de Switch con 96 pistas gracias al Pase de Pistas Extras."
+                ],
+                characters: ["Mario", "Luigi", "Bowser", "Princesa Peach", "Yoshi", "Waluigi"],
+                trivia: "El temido Caparazón Azul con pinchos debutó en Mario Kart 64 porque la potencia de la consola permitía mantener a los jugadores agrupados y necesitaban un objeto que frenara al líder indiscutible."
+            },
+            {
+                id: "mario-party",
+                title: "Mario Party",
+                year: 1998,
+                developer: "Hudson Soft / NDcube",
+                publisher: "Nintendo",
+                genre: "Party/Social",
+                subgenre: "Juego de Tablero y Minijuegos",
+                platforms: ["Nintendo"],
+                platformDetails: "Nintendo 64, GameCube, GBA, Wii, DS, 3DS, Wii U, Switch",
+                gradient: "from-yellow-400 to-orange-600",
+                accentColor: "text-yellow-400",
+                icon: "fa-dice",
+                sales: "+80 Millones de copias",
+                summary: "La experiencia definitiva de juego de mesa digital. Cuatro jugadores compiten en tableros interactivos llenos de trampas y eventos, enfrentándose al final de cada turno en frenéticos minijuegos por monedas y Estrellas.",
+                history: "Desarrollado originalmente por Hudson Soft para Nintendo 64, revolucionó las reuniones sociales frente al televisor. Tras 8 entregas numeradas, NDcube tomó el relevo, revitalizando la fórmula en Nintendo Switch con entregas que rescatan los tableros clásicos y añaden juego en línea.",
+                mechanics: [
+                    "Avance por turnos mediante dados (estándar y dados especiales por personaje).",
+                    "Más de 100 minijuegos por entrega divididos en 4 contra todos, 2 vs 2, 1 vs 3 y duelos.",
+                    "Casillas de Bowser, eventos aleatorios y robo de Estrellas mediante Fantasmas Boo.",
+                    "Estrellas de bonificación al final de la partida que pueden cambiar al ganador en el último segundo."
+                ],
+                modes: "Modo Fiesta (Tablero clásico), Minijuegos libres, Modo Cooperativo de descenso en balsa, Marioatlón online de 20 jugadores.",
+                keyEntries: [
+                    "Mario Party 2 (1999 - N64): Legendario por los disfraces temáticos en cada tablero.",
+                    "Mario Party Superstars (2021 - Switch): Recopilación definitiva de tableros de N64 y 100 minijuegos clásicos.",
+                    "Super Mario Party Jamboree (2024 - Switch): La entrega más grande de la saga con más de 110 minijuegos."
+                ],
+                characters: ["Mario", "Peach", "Bowser", "Toad", "Koopa Troopa", "Kamek"],
+                trivia: "El primer Mario Party de N64 exigía girar el joystick analógico tan rápido en ciertos minijuegos que provocó ampollas en las palmas de miles de niños; Nintendo tuvo que repartir guantes protectores gratuitos tras una demanda."
+            },
+            {
+                id: "super-mario-bros",
+                title: "Super Mario Bros.",
+                year: 1985,
+                developer: "Nintendo R&D4 / Nintendo EPD",
+                publisher: "Nintendo",
+                genre: "Plataformas",
+                subgenre: "Plataformas 2D y 3D",
+                platforms: ["Nintendo"],
+                platformDetails: "NES, SNES, N64, GameCube, Wii, DS, 3DS, Wii U, Switch",
+                gradient: "from-red-600 to-blue-600",
+                accentColor: "text-red-400",
+                icon: "fa-star",
+                sales: "+430 Millones de copias",
+                summary: "El pilar fundamental de los videojuegos modernos. Acompaña al fontanero Mario en su eterna misión por rescatar a la Princesa Peach y salvar el Reino Champiñón de las garras del Rey Bowser.",
+                history: "Diseñado por Shigeru Miyamoto y Takashi Tezuka en 1985, rescató a la industria del videojuego tras la crisis de 1983. Posteriormente, con 'Super Mario 64' (1996), estableció las reglas del movimiento libre y la cámara en entornos 3D para toda la industria.",
+                mechanics: [
+                    "Control de precisión milimétrica con físicas de salto, inercia y aceleración.",
+                    "Potenciadores icónicos: Super Champiñón, Flor de Fuego, Super Estrella, Hoja Tanooki y Flor Maravilla.",
+                    "Diseño de niveles que enseña al jugador sin necesidad de tutoriales de texto.",
+                    "Búsqueda de monedas estrella, salidas secretas y lunas de poder en mundos abiertos."
+                ],
+                modes: "Campaña principal para un jugador, cooperativo simultáneo de hasta 4 jugadores y creación de niveles en Super Mario Maker.",
+                keyEntries: [
+                    "Super Mario Bros. (1985 - NES) & Super Mario World (1990 - SNES): Obras maestras del 2D.",
+                    "Super Mario 64 (1996) & Super Mario Galaxy (2007): Revolución tridimensional y gravedad esférica.",
+                    "Super Mario Odyssey (2017) & Super Mario Bros. Wonder (2023): Libertad sandbox y creatividad desbordante."
+                ],
+                characters: ["Mario", "Luigi", "Princesa Peach", "Bowser", "Yoshi", "Toad", "Estela"],
+                trivia: "Debido a las limitaciones de memoria de la NES en 1985, las nubes del cielo y los arbustos del suelo en el primer Super Mario Bros. utilizan exactamente el mismo sprite gráfico, cambiando únicamente su paleta de color."
+            },
+            {
+                id: "pokemon",
+                title: "Pokémon",
+                year: 1996,
+                developer: "Game Freak",
+                publisher: "Nintendo / The Pokémon Company",
+                genre: "RPG/Aventura",
+                subgenre: "RPG por Turnos / Colección de Criaturas",
+                platforms: ["Nintendo", "Móvil"],
+                platformDetails: "Game Boy, GBA, DS, 3DS, Switch, iOS/Android",
+                gradient: "from-yellow-400 to-red-600",
+                accentColor: "text-yellow-400",
+                icon: "fa-bolt",
+                sales: "+480 Millones de copias (Franquicia #1 mundial)",
+                summary: "La franquicia de entretenimiento más rentable del planeta. Embárcate en un viaje por diversas regiones para capturar, entrenar y combatir con cientos de criaturas fascinantes mientras aspiras a convertirte en Campeón de la Liga Pokémon.",
+                history: "Ideado por Satoshi Tajiri basándose en su afición infantil por coleccionar insectos y en las posibilidades del Cable Link de Game Boy para intercambiar datos. Debutó con Pokémon Rojo y Verde en Japón en 1996, desencadenando la 'Pokémanía' global con anime, cartas y videojuegos.",
+                mechanics: [
+                    "Sistema de combate estratégico por turnos basado en 18 tipos elementales (Fuego, Agua, Planta, Dragón, Hada, etc.).",
+                    "Captura de más de 1.025 especies mediante Poké Balls y evolución por nivel, amistad o piedras.",
+                    "Estadísticas ocultas (IVs/EVs), naturalezas y objetos equipables para el competitivo oficial (VGC).",
+                    "Exploración de mundo abierto en las entregas modernas con Teracristalización y Teraincursiones."
+                ],
+                modes: "Aventura principal (8 Gimnasios y Alto Mando), Intercambios globales, Combates competitivos online y Realidad Aumentada (Pokémon GO).",
+                keyEntries: [
+                    "Pokémon Rojo y Azul (1996) & Oro y Plata (1999): Los orígenes en Kanto y Johto.",
+                    "Pokémon Esmeralda (2004) & Negro/Blanco (2010): Cumbres narrativas y de contenido en 2D.",
+                    "Leyendas Pokémon: Arceus (2022) & Escarlata/Púrpura (2022): Transición total al mundo abierto 3D."
+                ],
+                characters: ["Pikachu", "Charizard", "Mewtwo", "Eevee", "Lucario", "Profesor Oak", "Cynthia"],
+                trivia: "El primer Pokémon jamás diseñado no fue Pikachu ni Bulbasaur, sino Rhydon; por eso las estatuas de los gimnasios en los juegos clásicos tenían la silueta de Rhydon."
+            },
+            {
+                id: "kirby",
+                title: "Kirby",
+                year: 1992,
+                developer: "HAL Laboratory",
+                publisher: "Nintendo",
+                genre: "Plataformas",
+                subgenre: "Plataformas de Acción y Aventura",
+                platforms: ["Nintendo"],
+                platformDetails: "Game Boy, NES, SNES, N64, GBA, DS, Wii, 3DS, Switch",
+                gradient: "from-pink-400 to-rose-600",
+                accentColor: "text-pink-400",
+                icon: "fa-cloud",
+                sales: "+50 Millones de copias",
+                summary: "Una adorable esfera rosada de Dream Land capaz de inhalar enemigos y copiar sus habilidades. Aunque sus juegos son accesibles y coloridos, esconden desafíos intensos y una mitología sorprendentemente épica.",
+                history: "Creado por un joven Masahiro Sakurai (con apenas 19 años) en HAL Laboratory como un juego diseñado para que cualquiera pudiera completarlo. En su primera entrega en Game Boy (Kirby's Dream Land) aún no podía copiar poderes, mecánica que debutó en NES en 1993.",
+                mechanics: [
+                    "Inhalación de enemigos y objetos para tragarlos o lanzarlos como proyectiles estrella.",
+                    "Más de 30 habilidades de copia (Espada, Fuego, Tornado, Martillo, Robobot) con combos propios.",
+                    "Capacidad de inflarse como un globo para flotar infinitamente sobre los abismos.",
+                    "Transmorfosis en objetos gigantes (coches, máquinas expendedoras) en su entrega 3D."
+                ],
+                modes: "Modo Historia cooperativo (hasta 4 jugadores como Bandana Waddle Dee, Meta Knight y Rey Dedede), El Coliseo (Boss Rush) y minijuegos.",
+                keyEntries: [
+                    "Kirby Super Star (1996 - SNES): Ocho aventuras en un cartucho que definieron el combate de la saga.",
+                    "Kirby: Planet Robobot (2016 - 3DS): Armaduras mecánicas y una de las historias más queridas.",
+                    "Kirby y la Tierra Olvidada (2022 - Switch): Primer plataformas 3D completo de la franquicia y el más vendido."
+                ],
+                characters: ["Kirby", "Rey Dedede", "Meta Knight", "Bandana Waddle Dee", "Maglor", "Elfilin"],
+                trivia: "En la carátula norteamericana del primer juego de Game Boy, Kirby apareció de color blanco porque Shigeru Miyamoto y Masahiro Sakurai no habían acordado aún si sería rosa o amarillo."
+            },
+            {
+                id: "the-legend-of-zelda",
+                title: "The Legend of Zelda",
+                year: 1986,
+                developer: "Nintendo EAD / Nintendo EPD",
+                publisher: "Nintendo",
+                genre: "RPG/Aventura",
+                subgenre: "Acción-Aventura / Mundo Abierto",
+                platforms: ["Nintendo"],
+                platformDetails: "NES, SNES, Game Boy, N64, GameCube, Wii, DS, 3DS, Wii U, Switch",
+                gradient: "from-emerald-600 to-amber-500",
+                accentColor: "text-emerald-400",
+                icon: "fa-shield-halved",
+                sales: "+150 Millones de copias",
+                summary: "La obra cumbre de la aventura épica. Encarna al héroe Link en el reino de Hyrule para reunir la Trifuerza, explorar mazmorras llenas de acertijos y derrotar al malvado Ganondorf para proteger a la Princesa Zelda.",
+                history: "Inspirado en los recuerdos de infancia de Shigeru Miyamoto explorando bosques, cuevas y lagos sin mapa cerca de Kioto. En 1998, 'Ocarina of Time' revolucionó los juegos en 3D inventando el sistema de fijación de cámara (Z-Targeting), y en 2017 'Breath of the Wild' redefinió el mundo abierto moderno.",
+                mechanics: [
+                    "Exploración no lineal, resolución de puzles ambientales y combate con espada, escudo y arco.",
+                    "Arsenal clásico: Gancho, Bombas, Bumerán, Ocarina y poderes ancestrales.",
+                    "Motor de físicas y química emergente (fuego, viento, electricidad, magnetismo) en la era moderna.",
+                    "Construcción libre de vehículos y artilugios mediante la habilidad Ultramano en Tears of the Kingdom."
+                ],
+                modes: "Aventura épica para un jugador (con decenas de santuarios, misiones secundarias y jefes colosales) y Modo Héroe de alta dificultad.",
+                keyEntries: [
+                    "A Link to the Past (1991 - SNES) & Ocarina of Time (1998 - N64): Pilares absolutos de la historia del videojuego.",
+                    "Majora's Mask (2000), The Wind Waker (2002) & Twilight Princess (2006): Clásicos inolvidables de tono único.",
+                    "Breath of the Wild (2017) & Tears of the Kingdom (2023 - Switch): Libertad total en Hyrule y sus cielos."
+                ],
+                characters: ["Link", "Princesa Zelda", "Ganondorf", "Impa", "Midna", "Epona", "Tingle"],
+                trivia: "La Princesa Zelda recibió su nombre en honor a Zelda Fitzgerald, la famosa novelista estadounidense y esposa del escritor F. Scott Fitzgerald, porque a Miyamoto le fascinaba la sonoridad de su nombre."
+            },
+            {
+                id: "brawl-stars",
+                title: "Brawl Stars",
+                year: 2018,
+                developer: "Supercell",
+                publisher: "Supercell",
+                genre: "Acción/Shooter",
+                subgenre: "Hero Shooter / MOBA 3v3",
+                platforms: ["Móvil"],
+                platformDetails: "iOS, Android",
+                gradient: "from-amber-500 to-purple-600",
+                accentColor: "text-amber-400",
+                icon: "fa-skull-crossbones",
+                sales: "+1.000 Millones de descargas",
+                summary: "Frenético juego multijugador de disparos en arena desde perspectiva cenital. Elige entre decenas de 'Brawlers' con ataques y súper habilidades únicas en partidas rápidas de menos de tres minutos.",
+                history: "Tras más de un año y medio en fase beta (donde pasó de jugarse en vertical a horizontal), el estudio finlandés Supercell lanzó Brawl Stars globalmente en diciembre de 2018. Se consolidó como uno de los títulos móviles más jugados y un referente de los eSports portátiles.",
+                mechanics: [
+                    "Control intuitivo de doble joystick virtual: movimiento, disparo manual o rápido y botón de Súper.",
+                    "Más de 80 Brawlers clasificados en Tanques, Asesinos, Artilleros, Francotiradores y Apoyo.",
+                    "Progresión mediante Gadgets, Habilidades Estelares, Refuerzos e Hipercargas devastadoras.",
+                    "Entornos destructibles y arbustos para emboscadas tácticas."
+                ],
+                modes: "Atrapagemas (3v3), Supervivencia (Battle Royale solo o dúo), Balón Brawl, Atraco, Caza Estelar, Noqueo y Modo Competitivo.",
+                keyEntries: [
+                    "Lanzamiento Global (2018): Consolidación del formato 3v3 rápido.",
+                    "Llegada del Brawl Pass y Starr Park (2020): Expansión del lore misterioso del parque temático.",
+                    "Introducción de las Hipercargas y Premios Starr (2023-2024): Mayor profundidad competitiva."
+                ],
+                characters: ["Shelly", "Colt", "Spike", "El Primo", "Leon", "Crow", "Mortis", "Edgar"],
+                trivia: "Detrás de su estética colorida de dibujos animados existe una oscura trama oculta sobre 'Starr Park', un parque de atracciones distópico donde los visitantes fueron transformados en los Brawlers."
+            },
+            {
+                id: "among-us",
+                title: "Among Us",
+                year: 2018,
+                developer: "Innersloth",
+                publisher: "Innersloth",
+                genre: "Party/Social",
+                subgenre: "Deducción Social / Supervivencia",
+                platforms: ["PC", "Móvil", "Nintendo", "PlayStation", "Xbox"],
+                platformDetails: "PC, iOS, Android, Switch, PS4, PS5, Xbox One, Xbox Series X/S",
+                gradient: "from-red-600 to-slate-800",
+                accentColor: "text-red-400",
+                icon: "fa-user-secret",
+                sales: "+500 Millones de jugadores activos en su pico",
+                summary: "Un juego de deducción social y traición espacial. De 4 a 15 tripulantes preparan su nave para despegar, pero entre ellos se esconden uno o varios Impostores cuyo único objetivo es sabotear y eliminar a todos sin ser descubiertos.",
+                history: "Lanzado discretamente en 2018 por el pequeño estudio independiente de 3 personas Innersloth. Permaneció casi en el anonimato durante dos años hasta mediados de 2020, cuando creadores de contenido en Twitch y YouTube lo convirtieron en un fenómeno viral mundial, obligando al estudio a cancelar su secuela para volcarse en mejorar el original.",
+                mechanics: [
+                    "Compleción de mini-tareas de mantenimiento (cables, asteroides, escáner médico) por parte de los tripulantes.",
+                    "Sabotajes críticos (reactor, oxígeno, luces), uso de conductos de ventilación y asesinatos sigilosos por los Impostores.",
+                    "Reuniones de emergencia y debates por chat de voz o texto para votar y expulsar sospechosos al espacio.",
+                    "Roles especiales: Científico, Ingeniero, Ángel Guardián, Cambiaformas y Fantasma."
+                ],
+                modes: "Modo Clásico (Deducción social), Modo Escondite (Hide n Seek) y partidas personalizadas con reglas modificables.",
+                keyEntries: [
+                    "The Skeld (2018): La nave espacial original que dio fama al juego.",
+                    "Actualización The Airship (2021): El mapa más grande inspirado en Henry Stickmin y lobbies de 15 jugadores.",
+                    "Among Us VR (2022): Adaptación inmersiva en primera persona para realidad virtual."
+                ],
+                characters: ["Tripulante Rojo", "El Impostor", "Mini-Tripulante (Mascota)"],
+                trivia: "La palabra 'sus' (abreviatura de 'suspicious' o sospechoso) se popularizó tanto gracias a Among Us que fue añadida oficialmente al diccionario Merriam-Webster en 2022."
+            },
+            {
+                id: "roblox",
+                title: "Roblox",
+                year: 2006,
+                developer: "Roblox Corporation",
+                publisher: "Roblox Corporation",
+                genre: "Simulación/Sandbox",
+                subgenre: "Plataforma de Creación / Metaverso",
+                platforms: ["PC", "Móvil", "PlayStation", "Xbox"],
+                platformDetails: "Windows, macOS, iOS, Android, Xbox One, PS4, PS5, Meta Quest",
+                gradient: "from-slate-600 to-zinc-900",
+                accentColor: "text-slate-200",
+                icon: "fa-cubes",
+                sales: "+85 Millones de usuarios activos diarios",
+                summary: "Más que un simple videojuego, Roblox es un universo masivo de creación y socialización en línea donde millones de usuarios diseñan, programan y juegan experiencias de todos los géneros imaginables.",
+                history: "Fundado por David Baszucki y Erik Cassel (tras desarrollar un simulador de físicas llamado Interactive Physics). Lanzado en 2006, creció exponencialmente gracias a su motor gratuito Roblox Studio, permitiendo que jóvenes desarrolladores moneticen sus creaciones mediante la moneda virtual Robux.",
+                mechanics: [
+                    "Motor de desarrollo Roblox Studio basado en el lenguaje de programación Luau (derivado de Lua).",
+                    "Personalización ilimitada de avatares con accesorios, animaciones y ropa creada por la comunidad.",
+                    "Economía digital completa donde los creadores reciben pagos reales a través del programa DevEx.",
+                    "Juego cruzado total entre PC, consolas y dispositivos móviles."
+                ],
+                modes: "Millones de experiencias creadas por usuarios: Obby (parkour), Roleplay, Simuladores (Tycoon), Terror, Shooters y Conciertos Virtuales.",
+                keyEntries: [
+                    "Adopt Me!: Fenómeno de adopción de mascotas que batió récords de jugadores concurrentes.",
+                    "Brookhaven RP: Uno de los mundos de rol social más visitados de la historia.",
+                    "Blox Fruits & Doors: Ejemplos del salto de calidad técnica en acción y terror dentro de la plataforma."
+                ],
+                characters: ["Noob Clásico", "Builderman", "Bacon Hair", "Guest"],
+                trivia: "El nombre 'Roblox' es una combinación de las palabras 'Robots' y 'Blocks' (bloques), reflejando su estética original basada en ladrillos físicos."
+            },
+            {
+                id: "lego-star-wars",
+                title: "LEGO Star Wars",
+                year: 2005,
+                developer: "Traveller's Tales (TT Games)",
+                publisher: "LucasArts / Warner Bros. Games",
+                genre: "Plataformas",
+                subgenre: "Acción-Aventura / Cooperativo",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "PS2, PS3, PS4, PS5, Xbox, Xbox 360, One, Series X/S, GameCube, Wii, DS, Switch, PC",
+                gradient: "from-yellow-500 to-blue-900",
+                accentColor: "text-yellow-400",
+                icon: "fa-jedi",
+                sales: "+50 Millones de copias",
+                summary: "La saga que inauguró la edad de oro de los videojuegos de LEGO. Revive las nueve películas de la Saga Skywalker y sus series derivadas con humor blanco, construcción de piezas y cientos de personajes desbloqueables.",
+                history: "En 2005, Traveller's Tales lanzó 'LEGO Star Wars: The Video Game', sorprendiendo a la crítica por su encanto visual, mímica muda hilarante y cooperativo accesible. Su éxito fue tal que estableció la plantilla para todas las adaptaciones posteriores de LEGO durante dos décadas.",
+                mechanics: [
+                    "Combate con sables de luz, blásters y poderes de la Fuerza para ensamblar o destruir bloques.",
+                    "Cooperativo local Drop-In / Drop-Out donde un segundo jugador puede unirse en cualquier momento.",
+                    "Modo Juego Libre para rejugar niveles con más de 380 personajes (Jedi, Sith, Droides, Cazarrecompensas).",
+                    "Combates espaciales entre naves icónicas como el Halcón Milenario y cazas TIE."
+                ],
+                modes: "Campaña de las 9 películas, Modo Juego Libre, Exploración de 24 planetas y búsqueda de Ladrillos Kyber.",
+                keyEntries: [
+                    "LEGO Star Wars: The Complete Saga (2007): Unió las dos trilogías originales en un clásico inolvidable.",
+                    "LEGO Star Wars III: The Clone Wars (2011): Introdujo batallas masivas de estrategia en tiempo real.",
+                    "LEGO Star Wars: The Skywalker Saga (2022): Reinicio total con cámara libre en tercera persona y los 9 episodios."
+                ],
+                characters: ["Luke Skywalker", "Darth Vader", "Obi-Wan Kenobi", "R2-D2", "Grogu", "Gonk Droid"],
+                trivia: "En los primeros juegos de LEGO Star Wars, los personajes no hablaban y contaban toda la dramática historia de George Lucas mediante gruñidos y pantomima; la famosa escena de 'Yo soy tu padre' se resolvió sacando una fotografía."
+            },
+            {
+                id: "lego-batman",
+                title: "LEGO Batman",
+                year: 2008,
+                developer: "Traveller's Tales (TT Games)",
+                publisher: "Warner Bros. Interactive Entertainment",
+                genre: "Plataformas",
+                subgenre: "Acción-Aventura / Superhéroes",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "PS2, PS3, PS4, PSP, Wii, DS, 3DS, Wii U, Xbox 360, Xbox One, PC, iOS",
+                gradient: "from-slate-800 to-yellow-600",
+                accentColor: "text-yellow-400",
+                icon: "fa-mask",
+                sales: "+30 Millones de copias",
+                summary: "Una carta de amor al universo de DC Comics y el Caballero Oscuro. Combina el ambiente gótico de Gotham City con el humor irreverente de LEGO, permitiéndote jugar tanto con los héroes como con los villanos de Arkham.",
+                history: "A diferencia de Star Wars o Indiana Jones, 'LEGO Batman: The Videogame' (2008) presentó una historia completamente original escrita por TT Games, combinando estética de los cómics clásicos y las películas de Tim Burton. En su secuela de 2012 introdujo por primera vez diálogos con actores de doblaje y un mundo abierto.",
+                mechanics: [
+                    "Sistema de trajes intercambiables para Batman y Robin (Traje Planeador, Traje Sónico, Traje Magnético, Traje de Demolición).",
+                    "Campaña dual en el primer juego: juega la historia como héroes y luego como los villanos (Joker, Pingüino, Enigma).",
+                    "Conducción del Batmóvil, Batwing y Batlancha por una Gotham City abierta.",
+                    "Incorporación de toda la Liga de la Justicia (Superman, Wonder Woman, Flash, Linterna Verde) en las secuelas."
+                ],
+                modes: "Modo Historia cooperativo, Modo Juego Libre y exploración de mundo abierto en Gotham y la Atalaya.",
+                keyEntries: [
+                    "LEGO Batman: The Videogame (2008): El título de LEGO más vendido de su generación con campañas de héroes y villanos.",
+                    "LEGO Batman 2: DC Super Heroes (2012): Primer juego de LEGO con voces y Gotham abierta.",
+                    "LEGO Batman 3: Beyond Gotham (2014): Aventura intergaláctica contra Brainiac."
+                ],
+                characters: ["Batman", "Robin", "The Joker", "Harley Quinn", "Catwoman", "Superman", "Alfred"],
+                trivia: "La banda sonora del primer LEGO Batman reutilizó las partituras orquestales originales compuestas por Danny Elfman para la película Batman de 1989."
+            },
+            {
+                id: "lego-indiana-jones",
+                title: "LEGO Indiana Jones",
+                year: 2008,
+                developer: "Traveller's Tales (TT Games)",
+                publisher: "LucasArts",
+                genre: "Plataformas",
+                subgenre: "Aventura / Exploración y Puzles",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC"],
+                platformDetails: "PS2, PS3, PSP, Wii, DS, Xbox 360, PC, macOS",
+                gradient: "from-amber-700 to-stone-900",
+                accentColor: "text-amber-400",
+                icon: "fa-hat-cowboy",
+                sales: "+15 Millones de copias",
+                summary: "Acompaña al arqueólogo más famoso del cine en sus expediciones alrededor del mundo para recuperar reliquias sagradas y frustrar los planes de sus enemigos con su inseparable látigo y sombrero.",
+                history: "Lanzado en junio de 2008 coincidiendo con el estreno en cines de 'El Reino de la Calavera de Cristal', adaptó con gran ingenio las tres películas clásicas de los años 80 (En busca del arca perdida, El templo maldito y La última cruzada), destacando por el diseño de sus templos y trampas.",
+                mechanics: [
+                    "Uso multifunción del látigo de Indy para balancearse sobre abismos, desarmar enemigos y activar palancas.",
+                    "Fobias dinámicas de personajes: Indiana queda paralizado si se acerca a serpientes, y otros personajes temen a las arañas o ratas.",
+                    "Uso de objetos del entorno: palas para desenterrar tesoros, llaves inglesas para reparar motores y antorchas.",
+                    "Editor de niveles personalizado incluido en la secuela de 2009."
+                ],
+                modes: "Modo Historia para 2 jugadores cooperativos, Juego Libre en Barnett College y Creador de Niveles (en Indy 2).",
+                keyEntries: [
+                    "LEGO Indiana Jones: The Original Adventures (2008): Adaptación magistral de la trilogía original.",
+                    "LEGO Indiana Jones 2: The Adventure Continues (2009): Incluyó la cuarta película, niveles reimaginados y editor."
+                ],
+                characters: ["Indiana Jones", "Marion Ravenwood", "Tapón (Short Round)", "Henry Jones Sr.", "Sallah", "Mola Ram"],
+                trivia: "En la Universidad Barnett (el centro de operaciones del juego), existe una habitación secreta donde puedes encontrar al mismísimo Han Solo congelado en carbonita como guiño a Harrison Ford."
+            },
+            {
+                id: "gears-of-war",
+                title: "Gears of War",
+                year: 2006,
+                developer: "Epic Games / The Coalition",
+                publisher: "Xbox Game Studios",
+                genre: "Acción/Shooter",
+                subgenre: "Shooter Táctico en Tercera Persona",
+                platforms: ["Xbox", "PC"],
+                platformDetails: "Xbox 360, Xbox One, Xbox Series X/S, PC",
+                gradient: "from-stone-700 to-red-900",
+                accentColor: "text-red-500",
+                icon: "fa-fire-flame-curved",
+                sales: "+40 Millones de copias",
+                summary: "Brutal saga de ciencia ficción bélica ambientada en el planeta Sera. Lidera al Escuadrón Delta en una guerra desesperada por la supervivencia de la humanidad frente a la Horda Locust que emerge de las profundidades.",
+                history: "Creado por Cliff Bleszinski y Epic Games para Xbox 360 en 2006 usando Unreal Engine 3. Estableció el estándar moderno de los shooters en tercera persona con sistema de cobertura, cámara al hombro y recarga activa, convirtiéndose en el buque insignia de Xbox junto a Halo.",
+                mechanics: [
+                    "Sistema de combate basado en coberturas tácticas y flanqueo constante.",
+                    "El icónico rifle de asalto Lancer equipado con una motosierra funcional para combates cuerpo a cuerpo.",
+                    "Recarga Activa: minijuego de precisión al recargar que otorga mayor daño y velocidad de disparo.",
+                    "Modo Horda: supervivencia cooperativa por oleadas contra enemigos cada vez más letales."
+                ],
+                modes: "Campaña cooperativa a pantalla dividida o en línea, Modo Horda (50 oleadas), Modo Bestia y Multijugador competitivo.",
+                keyEntries: [
+                    "Gears of War (2006) & Gears of War 2 (2008): Definieron la generación de Xbox 360 con su tono oscuro y épico.",
+                    "Gears of War 3 (2011): Culminación emocional de la trilogía original del Escuadrón Delta.",
+                    "Gears 5 (2019) & Gears of War: E-Day: Nueva generación protagonizada por Kait Díaz y precuela del Día de la Emergencia."
+                ],
+                characters: ["Marcus Fenix", "Dominic Santiago", "Augustus Cole", "Damon Baird", "Kait Díaz", "Reina Myrrah"],
+                trivia: "El famoso tráiler de lanzamiento del primer Gears of War con la versión melancólica de 'Mad World' de Gary Jules marcó un antes y un después en el marketing de videojuegos."
+            },
+            {
+                id: "halo",
+                title: "Halo",
+                year: 2001,
+                developer: "Bungie / 343 Industries (Halo Studios)",
+                publisher: "Xbox Game Studios",
+                genre: "Acción/Shooter",
+                subgenre: "FPS de Ciencia Ficción Épica",
+                platforms: ["Xbox", "PC"],
+                platformDetails: "Xbox, Xbox 360, Xbox One, Xbox Series X/S, PC",
+                gradient: "from-emerald-700 to-slate-900",
+                accentColor: "text-emerald-400",
+                icon: "fa-helmet-un",
+                sales: "+85 Millones de copias",
+                summary: "La ópera espacial definitiva de los videojuegos. Ponte la armadura Mjolnir del supersoldado Spartan-117, el Jefe Maestro, para defender a la humanidad de la alianza alienígena Covenant y del parásito Flood en misteriosos mundos anillo.",
+                history: "Concebido originalmente por Bungie como un juego de estrategia para Mac antes de ser adquirido por Microsoft para el lanzamiento de la primera Xbox en 2001. 'Halo: Combat Evolved' demostró que los shooters en primera persona podían jugarse con total precisión en consola y revolucionó el juego online con Halo 2 en Xbox Live.",
+                mechanics: [
+                    "Triángulo dorado de combate: armas de fuego, granadas rápidas y golpes cuerpo a cuerpo inmediatos.",
+                    "Escudo de energía regenerativo que fomenta el combate agresivo y táctico.",
+                    "Limite de dos armas simultáneas que obliga a adaptarse al arsenal enemigo en el campo de batalla.",
+                    "Combate vehicular fluido en escenarios abiertos (Warthog, Banshee, Tanque Scorpion)."
+                ],
+                modes: "Campaña cooperativa, Multijugador Arena (Asesino, Capturar la Bandera), Big Team Battle, Tiroteo y Modo Forge (editor de mapas).",
+                keyEntries: [
+                    "Halo: Combat Evolved (2001) & Halo 2 (2004): Revolucionaron los FPS en consola y el multijugador en red.",
+                    "Halo 3 (2007) & Halo: Reach (2010): Obras maestras de Bungie con modos Forge y Cine.",
+                    "Halo: The Master Chief Collection & Halo Infinite (2021): Gancho de agarre y mundo semiabierto en Zeta Halo."
+                ],
+                characters: ["Jefe Maestro (John-117)", "Cortana", "El Inquisidor (Thel 'Vadam)", "Sargento Johnson", "Noble Seis"],
+                trivia: "El compositor Martin O'Donnell creó el icónico canto gregoriano del tema principal de Halo en apenas un par de días antes de la presentación del juego en la Macworld de 1999."
+            },
+            {
+                id: "rayman",
+                title: "Rayman",
+                year: 1995,
+                developer: "Ubisoft Montpellier",
+                publisher: "Ubisoft",
+                genre: "Plataformas",
+                subgenre: "Plataformas 2D y 3D",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "PS1, PS2, PS3, PS4, Atari Jaguar, Sega Saturn, Dreamcast, GBA, DS, Wii, Switch, PC",
+                gradient: "from-purple-600 to-amber-500",
+                accentColor: "text-purple-400",
+                icon: "fa-hand-sparkles",
+                sales: "+35 Millones de copias",
+                summary: "El carismático héroe sin brazos ni piernas creado por Michel Ancel. Viaja por el Claro de los Sueños enfrentándote a pesadillas surrealistas en mundos artísticos llenos de música, color y desafío.",
+                history: "Debutó en 1995 destacando por sus animaciones dibujadas a mano en 2D y su alta dificultad. Dio el salto al 3D con el aclamado 'Rayman 2: The Great Escape' (1999), dio origen accidentalmente a los Rabbids, y regresó a sus raíces 2D con el motor UbiArt Framework en 'Origins' y 'Legends'.",
+                mechanics: [
+                    "Puño telescópico cargable y uso del cabello como helicóptero para planear en el aire.",
+                    "Niveles musicales sincronizados al ritmo de versiones rock y orquestales en Rayman Legends.",
+                    "Liberación de Electoons y Diminutos ocultos en cada fase.",
+                    "Flujo de plataformas acrobático cooperativo para hasta 4 jugadores."
+                ],
+                modes: "Aventura principal cooperativa, Niveles musicales de velocidad, Retos diarios/semanales online y Kung Foot.",
+                keyEntries: [
+                    "Rayman (1995): Clásico 2D de estética vibrante y dificultad legendaria.",
+                    "Rayman 2: The Great Escape (1999): Uno de los mejores plataformas 3D de su época.",
+                    "Rayman Origins (2011) & Rayman Legends (2013): Cumbres visuales y jugables del género 2D moderno."
+                ],
+                characters: ["Rayman", "Globox", "Los Diminutos (Teensies)", "Barbara", "Murfy", "Mr. Dark"],
+                trivia: "Rayman no tiene brazos, piernas ni cuello porque los ordenadores de principios de los 90 no tenían suficiente potencia para animar extremidades articuladas con fluidez; esa limitación técnica se convirtió en su mayor seña de identidad."
+            },
+            {
+                id: "pac-man",
+                title: "Pac-Man",
+                year: 1980,
+                developer: "Namco",
+                publisher: "Namco (Bandai Namco)",
+                genre: "Arcade/Clásicos",
+                subgenre: "Laberinto Arcade",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "Arcade, Atari 2600, NES, SNES, PlayStation, Xbox, Switch, PC, Móvil",
+                gradient: "from-yellow-400 to-amber-600",
+                accentColor: "text-yellow-300",
+                icon: "fa-circle-half-stroke",
+                sales: "+48 Millones de copias (y más de $14 mil millones en recreativas)",
+                summary: "El icono universal de los videojuegos. Guía a la esfera amarilla a través de un laberinto de neón para devorar todos los Pac-Dots y frutas mientras esquivas a cuatro fantasmas con personalidades propias.",
+                history: "Diseñado por Toru Iwatani en Namco en 1980 buscando crear un juego no violento que atrajera también al público femenino y a parejas a los salones recreativos, dominados entonces por juegos de disparos espaciales. Su diseño surgió al ver una pizza a la que le faltaba una porción.",
+                mechanics: [
+                    "Navegación precisa en laberinto con túneles laterales de teletransporte.",
+                    "Píldoras de Poder (Power Pellets) que invierten las tornas y vuelven azules y comestibles a los fantasmas.",
+                    "Inteligencia artificial individualizada para cada fantasma (persecución directa, emboscada, movimiento errático).",
+                    "Multiplicadores de puntuación encadenados y aparición de frutas de bonificación."
+                ],
+                modes: "Arcade Clásico infinito, Championship Edition (contrarreloj neón), Battle Royale de 99 jugadores (Pac-Man 99) y plataformas 3D (Pac-Man World).",
+                keyEntries: [
+                    "Pac-Man (1980 - Arcade): El fenómeno cultural que inspiró canciones, series y récords Guinness.",
+                    "Ms. Pac-Man (1982): Secuela con múltiples laberintos y patrones aleatorios.",
+                    "Pac-Man Championship Edition DX (2010): Reinventó la fórmula arcade para la era moderna."
+                ],
+                characters: ["Pac-Man", "Ms. Pac-Man", "Blinky (Rojo)", "Pinky (Rosa)", "Inky (Cian)", "Clyde (Naranja)"],
+                trivia: "La puntuación máxima perfecta en el Pac-Man original es de 3.333.360 puntos, alcanzada al llegar al nivel 256 donde un error de programación en el contador de 8 bits corrompe la mitad derecha de la pantalla."
+            },
+            {
+                id: "fortnite",
+                title: "Fortnite",
+                year: 2017,
+                developer: "Epic Games",
+                publisher: "Epic Games",
+                genre: "Acción/Shooter",
+                subgenre: "Battle Royale / Plataforma Social",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "PC, macOS, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Android, iOS",
+                gradient: "from-blue-500 to-purple-700",
+                accentColor: "text-cyan-400",
+                icon: "fa-parachute-box",
+                sales: "+500 Millones de cuentas registradas",
+                summary: "El gigante del entretenimiento interactivo moderno. Lánzate desde el Autobús de Batalla junto a 100 jugadores a una isla en constante evolución, recolecta recursos, construye fortalezas en segundos y lucha por ser el último en pie.",
+                history: "Anunciado en 2011 como un juego cooperativo de supervivencia contra zombis ('Salvar el Mundo'), Epic Games desarrolló en apenas dos meses el modo gratuito 'Battle Royale' en septiembre de 2017. Su modelo de temporadas narrativas, juego cruzado universal y eventos musicales en vivo lo transformaron en el mayor metaverso cultural del mundo.",
+                mechanics: [
+                    "Sistema único de recolección de madera, piedra y metal para construir rampas y muros en tiempo real.",
+                    "Modo Cero Construcción para quienes prefieren tiroteos tácticos sin edificaciones.",
+                    "Tormenta eléctrica que cierra el círculo de combate progresivamente.",
+                    "Ecosistema expandido con LEGO Fortnite, Rocket Racing y Fortnite Festival."
+                ],
+                modes: "Battle Royale (Solo, Dúos, Tríos, Escuadrones), Cero Construcción, Salvar el Mundo, Recarga y miles de islas Creativas (UEFN).",
+                keyEntries: [
+                    "Capítulo 1 (2017-2019): Pisos Picados, el Cubo Kevin y el histórico evento del Agujero Negro.",
+                    "Capítulo 2 & 3 (2019-2022): Nado, vehículos, deslizamiento y la llegada de Cero Construcción.",
+                    "Capítulo 5 & Orígenes (2023-2025): Regreso récord de nostalgia e integración total de LEGO y música."
+                ],
+                characters: ["Jonesy", "Banano (Peely)", "Deriva (Drift)", "Cuervo", "Midas", "La Fundación"],
+                trivia: "El concierto virtual de Travis Scott dentro de Fortnite en abril de 2020 reunió a más de 12,3 millones de jugadores concurrentes en directo, estableciendo un récord histórico."
+            },
+            {
+                id: "fall-guys",
+                title: "Fall Guys",
+                year: 2020,
+                developer: "Mediatonic",
+                publisher: "Devolver Digital / Epic Games",
+                genre: "Party/Social",
+                subgenre: "Battle Royale de Obstáculos / Party",
+                platforms: ["Nintendo", "PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch, Android, iOS",
+                gradient: "from-pink-500 to-cyan-500",
+                accentColor: "text-pink-400",
+                icon: "fa-crown",
+                sales: "+50 Millones de jugadores",
+                summary: "Inspirado en programas de televisión como 'Humor Amarillo' (Takeshi's Castle), hasta 60 simpáticas alubias compiten en rondas eliminatorias de carreras de obstáculos caóticas para alzarse con la Corona.",
+                history: "Lanzado por el estudio británico Mediatonic en agosto de 2020, fue un éxito instantáneo en PC y PS4. En 2021 Epic Games adquirió Mediatonic, pasando el juego al formato gratuito (Free-to-Play) en 2022 con juego cruzado completo y un editor de niveles creativo.",
+                mechanics: [
+                    "Controles sencillos (correr, saltar, lanzarse en plancha y agarrar) combinados con físicas cómicas de muñeco de trapo.",
+                    "Eliminación progresiva a lo largo de 3 a 5 rondas hasta una prueba final por la Corona.",
+                    "Miles de disfraces y colaboraciones oficiales (Godzilla, Sonic, Doom, Disney, Bob Esponja).",
+                    "Modo Creativo para diseñar y compartir circuitos de obstáculos propios."
+                ],
+                modes: "Show Principal, Escuadrones, Dúos, Modos Temporales temáticos y Modo Explorar (niveles de la comunidad).",
+                keyEntries: [
+                    "Temporada 1 Original (2020): El boom viral del verano de 2020 con pruebas como Puertas Locas y Hexagonia.",
+                    "Free for All (2022): Transición a gratuito en todas las consolas y PC.",
+                    "Modo Creativo y Móvil (2023-2024): Herramientas de creación infinitas y llegada a smartphones."
+                ],
+                characters: ["Fall Guy (Alubia)", "Pink Bean", "Pigeon", "Hot Dog", "Caballero Dorado"],
+                trivia: "Según el lore oficial publicado por los diseñadores de Mediatonic, los Fall Guys miden exactamente 1,83 metros (6 pies) de altura, mucho más altos de lo que parecen en pantalla."
+            },
+            {
+                id: "stumble-guys",
+                title: "Stumble Guys",
+                year: 2020,
+                developer: "Kitka Games / Scopely",
+                publisher: "Scopely",
+                genre: "Party/Social",
+                subgenre: "Battle Royale Party Multijugador",
+                platforms: ["Móvil", "PC", "PlayStation", "Xbox", "Nintendo"],
+                platformDetails: "iOS, Android, PC, PS4, PS5, Xbox One, Xbox Series X/S, Switch",
+                gradient: "from-sky-400 to-indigo-600",
+                accentColor: "text-sky-400",
+                icon: "fa-person-running",
+                sales: "+500 Millones de descargas",
+                summary: "El rey de las carreras de obstáculos en dispositivos móviles. Compite contra otros 31 jugadores en tiempo real esquivando martillos gigantes, bolas de nieve y plataformas que caen hasta clasificar a la gran final.",
+                history: "Desarrollado inicialmente por el estudio finlandés Kitka Games en 2020 para smartphones, explotó en popularidad en 2022 gracias a su ligereza, partidas ultrarrápidas y fluidez en cualquier teléfono. Posteriormente fue adquirido por Scopely, expandiéndose con gran éxito a consolas y añadiendo colaboraciones masivas.",
+                mechanics: [
+                    "Partidas frenéticas de 32 jugadores divididas en 3 rondas rápidas.",
+                    "Emotes especiales con impacto jugable (puñetazo, patada deslizante, abrazo, pelota).",
+                    "Colección de cientos de aspectos (Stumblers) de rarezas Común, Épica, Legendaria y Mítica.",
+                    "Workshop (Taller) para crear circuitos personalizados y torneos oficiales."
+                ],
+                modes: "Partida Rápida (32 jugadores), Eventos especiales (Block Dash Infinito, Pistolas Nerf, Hot Wheels) y Salas Privadas con amigos.",
+                keyEntries: [
+                    "Lanzamiento Móvil (2020-2021): Conquista de iOS y Android con mapas como Tile Fall y Humble Stumble.",
+                    "Adquisición por Scopely (2022): Llegada de licencias como MrBeast, Barbie, Transformers y Pac-Man.",
+                    "Lanzamiento en Consolas (2023-2024): Desembarco en Xbox, PlayStation y Nintendo Switch."
+                ],
+                characters: ["Mr. Stumble", "Capt. Goldheart", "Dynamitron", "Inferno Dragon", "Super Gal"],
+                trivia: "El mapa 'Block Dash' (donde los jugadores deben saltar muros de bloques láser que avanzan hacia ellos) se volvió tan popular que la comunidad creó ligas competitivas exclusivas solo para ese nivel."
+            },
+            {
+                id: "the-sims",
+                title: "Los Sims (The Sims)",
+                year: 2000,
+                developer: "Maxis",
+                publisher: "Electronic Arts",
+                genre: "Simulación/Sandbox",
+                subgenre: "Simulador de Vida y Arquitectura",
+                platforms: ["PC", "PlayStation", "Xbox", "Móvil"],
+                platformDetails: "Windows, macOS, PS2, PS3, PS4, Xbox, Xbox 360, Xbox One, GameCube, iOS, Android",
+                gradient: "from-lime-500 to-emerald-700",
+                accentColor: "text-lime-400",
+                icon: "fa-gem",
+                sales: "+200 Millones de copias",
+                summary: "El simulador de vida por excelencia. Crea personas virtuales únicas, diseña y decora la casa de sus sueños, guía sus carreras profesionales, relaciones amorosas y observa cómo se desarrollan sus historias sin reglas fijas.",
+                history: "Ideado por Will Wright (creador de SimCity) tras perder su casa en el incendio de Oakland de 1991 y reflexionar sobre el valor de los objetos cotidianos. Aunque los ejecutivos de EA dudaban de que un juego sobre limpiar la casa e ir al baño tuviera éxito, se convirtió en el juego de PC más vendido de la historia en el año 2000.",
+                mechanics: [
+                    "Modo Crear un Sim (CAS): personalización detallada de rasgos físicos, personalidad, aspiraciones y vestuario.",
+                    "Modo Construir / Comprar: herramientas arquitectónicas intuitivas para levantar mansiones desde cero.",
+                    "Gestión de 6 necesidades básicas (Hambre, Energía, Higiene, Vejiga, Diversión y Social).",
+                    "Idioma ficticio propio llamado 'Simlish', lleno de expresividad emocional."
+                ],
+                modes: "Juego libre sin fin, Retos de la comunidad (Legacy Challenge) y docenas de packs de expansión temáticos (Mascotas, Estaciones, Magia, Universidad).",
+                keyEntries: [
+                    "Los Sims (2000) & Los Sims 2 (2004): Introdujo el envejecimiento, genética y generaciones familiares.",
+                    "Los Sims 3 (2009): Mundo abierto sin pantallas de carga y herramienta Crea un Estilo.",
+                    "Los Sims 4 (2014 - Actualidad): Emociones dinámicas, juego base gratuito y más de una década de expansiones."
+                ],
+                characters: ["Elvira Lápida (Bella Goth)", "Homero Lápida", "Juan Tenorio", "La Parca", "Bob Pancakes"],
+                trivia: "El famoso truco 'rosebud' (o 'motherlode') para conseguir dinero infinito en Los Sims es un homenaje directo a la película 'Ciudadano Kane' de Orson Welles."
+            },
+            {
+                id: "call-of-duty",
+                title: "Call of Duty",
+                year: 2003,
+                developer: "Infinity Ward / Treyarch / Sledgehammer Games",
+                publisher: "Activision",
+                genre: "Acción/Shooter",
+                subgenre: "FPS Bélico / Multijugador Competitivo",
+                platforms: ["PlayStation", "Xbox", "PC", "Móvil"],
+                platformDetails: "PC, PS2, PS3, PS4, PS5, Xbox, Xbox 360, Xbox One, Xbox Series X/S, Wii, iOS, Android",
+                gradient: "from-slate-700 to-amber-700",
+                accentColor: "text-amber-400",
+                icon: "fa-crosshairs",
+                sales: "+450 Millones de copias",
+                summary: "La franquicia de disparos en primera persona más influyente de la era moderna. Desde las playas de la Segunda Guerra Mundial hasta operaciones encubiertas contemporáneas y guerra futurista, ofrece campañas cinematográficas y un multijugador adictivo.",
+                history: "Fundado en 2003 por ex-desarrolladores de Medal of Honor en Infinity Ward. En 2007, 'Call of Duty 4: Modern Warfare' transformó el género para siempre al trasladar el conflicto a la época moderna e introducir el sistema de subida de nivel, ventajas (Perks) y rachas de bajas en el multijugador.",
+                mechanics: [
+                    "Gunplay (sensación de disparo) ultrarrápido y fluido a 60/120 FPS.",
+                    "Personalización profunda de armamento mediante el sistema Armero (Gunsmith).",
+                    "Rachas de bajas (Killstreaks / Scorestreaks) como UAV, Ataque Aéreo y Helicóptero Artillado.",
+                    "Sistema de movimiento omnidireccional (Omnimovement) en las entregas más recientes."
+                ],
+                modes: "Campaña cinematográfica, Multijugador Competitivo (Duelo por Equipos, Dominio, Buscar y Destruir), Modo Zombis cooperativo y Warzone (Battle Royale).",
+                keyEntries: [
+                    "Call of Duty 4: Modern Warfare (2007) & Modern Warfare 2 (2009): Revolucionaron el multijugador online.",
+                    "Call of Duty: Black Ops (2010) & Black Ops II (2012): Narrativa de Guerra Fría y apogeo del modo Zombis.",
+                    "Call of Duty: Warzone (2020) & Black Ops 6 (2024): Éxito masivo gratuito y regreso de campañas de espionaje."
+                ],
+                characters: ["Capitán John Price", "Simon 'Ghost' Riley", "Soap MacTavish", "Alex Mason", "Frank Woods", "Edward Richtofen"],
+                trivia: "El popular modo Zombis de Treyarch nació en 'Call of Duty: World at War' (2008) como un pequeño proyecto secreto creado por unos pocos diseñadores en su tiempo libre tras terminar la campaña."
+            }
+        ];
+
+        // Categorías de filtro disponibles
+        const genresList = [
+            { id: "ALL", label: "Todos los Géneros", icon: "fa-border-all" },
+            { id: "Plataformas", label: "Plataformas", icon: "fa-shoe-prints" },
+            { id: "Acción/Shooter", label: "Acción / Shooter", icon: "fa-crosshairs" },
+            { id: "Party/Social", label: "Party / Social", icon: "fa-users" },
+            { id: "RPG/Aventura", label: "RPG / Aventura", icon: "fa-dragon" },
+            { id: "Simulación/Sandbox", label: "Simulación / Sandbox", icon: "fa-cubes" },
+            { id: "Arcade/Clásicos", label: "Arcade / Clásicos", icon: "fa-ghost" }
+        ];
+
+        const platformsList = [
+            { id: "ALL", label: "Todas", icon: "fa-globe" },
+            { id: "Nintendo", label: "Nintendo", icon: "fa-gamepad" },
+            { id: "PlayStation", label: "PlayStation", icon: "fa-brands fa-playstation" },
+            { id: "Xbox", label: "Xbox", icon: "fa-brands fa-xbox" },
+            { id: "PC", label: "PC", icon: "fa-desktop" },
+            { id: "Móvil", label: "Móvil", icon: "fa-mobile-screen" }
+        ];
+
+        // Estado de la aplicación
+        let state = {
+            searchQuery: "",
+            selectedGenre: "ALL",
+            selectedPlatform: "ALL",
+            onlyFavorites: false,
+            favorites: JSON.parse(localStorage.getItem("nexuspedia_favorites") || "[]")
+        };
+
+        /**
+         * Inicialización al cargar la página
+         */
+        document.addEventListener("DOMContentLoaded", () => {
+            renderFilterButtons();
+            updateFavoritesBadge();
+            document.getElementById("statTotalGames").textContent = gamesDatabase.length;
+            document.getElementById("totalCount").textContent = gamesDatabase.length;
+            applyFilters();
+        });
+
+        /**
+         * Renderiza los botones de género y plataforma
+         */
+        function renderFilterButtons() {
+            const genreContainer = document.getElementById("genreFilters");
+            genreContainer.innerHTML = genresList.map(g => {
+                const isActive = state.selectedGenre === g.id;
+                return `
+                    <button onclick="setGenreFilter('${g.id}')"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition-all cursor-pointer border ${
+                            isActive
+                            ? 'bg-indigo-600 text-white border-indigo-400 shadow-lg shadow-indigo-600/25'
+                            : 'bg-gamer-900/80 text-slate-300 border-slate-700/80 hover:border-slate-500 hover:text-white'
+                        }">
+                        <i class="fa-solid ${g.icon} ${isActive ? 'text-white' : 'text-indigo-400'}"></i>
+                        <span>${g.label}</span>
+                    </button>
+                `;
+            }).join("");
+
+            const platformContainer = document.getElementById("platformFilters");
+            platformContainer.innerHTML = platformsList.map(p => {
+                const isActive = state.selectedPlatform === p.id;
+                const iconClass = p.icon.startsWith("fa-brands") ? p.icon : `fa-solid ${p.icon}`;
+                return `
+                    <button onclick="setPlatformFilter('${p.id}')"
+                        class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-all cursor-pointer border ${
+                            isActive
+                            ? 'bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-600/20'
+                            : 'bg-gamer-900/70 text-slate-300 border-slate-700/70 hover:border-slate-500 hover:text-white'
+                        }">
+                        <i class="${iconClass}"></i>
+                        <span>${p.label}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        /**
+         * Controladores de filtros
+         */
+        function setGenreFilter(genreId) {
+            state.selectedGenre = genreId;
+            renderFilterButtons();
+            applyFilters();
+        }
+
+        function setPlatformFilter(platformId) {
+            state.selectedPlatform = platformId;
+            renderFilterButtons();
+            applyFilters();
+        }
+
+        function toggleFavoritesFilter() {
+            state.onlyFavorites = !state.onlyFavorites;
+            const btn = document.getElementById("favFilterBtn");
+            const icon = document.getElementById("favFilterIcon");
+            if (state.onlyFavorites) {
+                btn.classList.add("border-pink-500", "bg-pink-500/15", "text-white");
+                btn.classList.remove("border-slate-700/80", "bg-slate-800/90");
+                icon.classList.remove("fa-regular");
+                icon.classList.add("fa-solid");
+            } else {
+                btn.classList.remove("border-pink-500", "bg-pink-500/15", "text-white");
+                btn.classList.add("border-slate-700/80", "bg-slate-800/90");
+                icon.classList.remove("fa-solid");
+                icon.classList.add("fa-regular");
+            }
+            applyFilters();
+        }
+
+        function clearSearch() {
+            document.getElementById("searchInput").value = "";
+            state.searchQuery = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            applyFilters();
+        }
+
+        function resetAllFilters() {
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            state.searchQuery = "";
+            state.selectedGenre = "ALL";
+            state.selectedPlatform = "ALL";
+            if (state.onlyFavorites) toggleFavoritesFilter();
+            renderFilterButtons();
+            applyFilters();
+        }
+
+        /**
+         * Filtra y renderiza la cuadrícula de juegos
+         */
+        function applyFilters() {
+            const rawQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+            state.searchQuery = rawQuery;
+
+            const clearBtn = document.getElementById("clearSearchBtn");
+            if (rawQuery.length > 0) {
+                clearBtn.classList.remove("hidden");
+            } else {
+                clearBtn.classList.add("hidden");
+            }
+
+            const filteredGames = gamesDatabase.filter(game => {
+                // Filtro de favoritos
+                if (state.onlyFavorites && !state.favorites.includes(game.id)) {
+                    return false;
+                }
+                // Filtro de género
+                if (state.selectedGenre !== "ALL" && game.genre !== state.selectedGenre) {
+                    return false;
+                }
+                // Filtro de plataforma
+                if (state.selectedPlatform !== "ALL" && !game.platforms.includes(state.selectedPlatform)) {
+                    return false;
+                }
+                // Búsqueda textual en múltiples campos
+                if (rawQuery !== "") {
+                    const searchableText = [
+                        game.title,
+                        game.developer,
+                        game.publisher,
+                        game.genre,
+                        game.subgenre,
+                        game.summary,
+                        game.history,
+                        game.platformDetails,
+                        ...game.characters,
+                        ...game.keyEntries
+                    ].join(" ").toLowerCase();
+
+                    return searchableText.includes(rawQuery);
+                }
+                return true;
+            });
+
+            renderGamesGrid(filteredGames);
+        }
+
+        /**
+         * Renderiza las tarjetas de videojuegos
+         */
+        function renderGamesGrid(games) {
+            const grid = document.getElementById("gamesGrid");
+            const emptyState = document.getElementById("emptyState");
+            const visibleCount = document.getElementById("visibleCount");
+
+            visibleCount.textContent = games.length;
+
+            if (games.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = games.map(game => {
+                const isFav = state.favorites.includes(game.id);
+                const platformBadges = game.platforms.map(p =>
+                    `<span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/70">${p}</span>`
+                ).join("");
+
+                return `
+                    <article class="glass-panel card-glow rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 group">
+                        <div>
+                            <!-- Cabecera visual con gradiente temático -->
+                            <div class="relative h-32 bg-gradient-to-br ${game.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                                <!-- Icono decorativo gigante de fondo -->
+                                <i class="fa-solid ${game.icon} absolute -right-4 -bottom-5 text-8xl text-white/15 transform -rotate-12 group-hover:scale-110 transition-transform duration-500"></i>
+
+                                <div class="flex items-center justify-between relative z-10">
+                                    <span class="px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-md text-white text-xs font-bold tracking-wide border border-white/15">
+                                        <i class="fa-regular fa-calendar mr-1 opacity-80"></i>${game.year}
+                                    </span>
+                                    <button onclick="toggleFavorite(event, '${game.id}')" title="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}"
+                                        class="w-9 h-9 rounded-xl bg-black/40 hover:bg-black/70 backdrop-blur-md flex items-center justify-center border border-white/15 transition-all cursor-pointer">
+                                        <i class="${isFav ? 'fa-solid text-pink-500 scale-110' : 'fa-regular text-white/80 hover:text-pink-400'} fa-heart transition-transform"></i>
+                                    </button>
+                                </div>
+
+                                <div class="relative z-10 flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-black/35 backdrop-blur-md border border-white/20 flex items-center justify-center text-white text-lg shrink-0">
+                                        <i class="fa-solid ${game.icon}"></i>
+                                    </div>
+                                    <h2 class="font-display text-2xl font-bold text-white leading-tight drop-shadow">
+                                        ${game.title}
+                                    </h2>
+                                </div>
+                            </div>
+
+                            <!-- Cuerpo de la tarjeta -->
+                            <div class="p-5">
+                                <!-- Estudio y Género -->
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <span class="text-xs font-semibold ${game.accentColor} bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-800">
+                                        ${game.genre}
+                                    </span>
+                                    <span class="text-xs text-slate-400 font-medium truncate max-w-[180px]" title="${game.developer}">
+                                        <i class="fa-solid fa-code mr-1 text-slate-500"></i>${game.developer.split('/')[0].trim()}
+                                    </span>
+                                </div>
+
+                                <!-- Sinopsis resumida -->
+                                <p class="text-slate-300 text-sm leading-relaxed line-clamp-3 mb-4">
+                                    ${game.summary}
+                                </p>
+
+                                <!-- Dato de impacto / ventas -->
+                                <div class="bg-gamer-900/80 rounded-xl px-3 py-2 border border-slate-800/90 mb-4 flex items-center gap-2 text-xs text-slate-300">
+                                    <i class="fa-solid fa-chart-line text-emerald-400"></i>
+                                    <span class="font-medium">${game.sales}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pie de tarjeta con plataformas y CTA -->
+                        <div class="px-5 pb-5 pt-2 border-t border-slate-800/60 flex flex-col gap-3">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${platformBadges}
+                            </div>
+                            <button onclick="openGameModal('${game.id}')"
+                                class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-indigo-600 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors border border-slate-700 hover:border-indigo-500 cursor-pointer">
+                                <span>Explorar Ficha Completa</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        /**
+         * Gestión de Favoritos con localStorage
+         */
+        function toggleFavorite(event, gameId) {
+            if (event) event.stopPropagation();
+
+            const index = state.favorites.indexOf(gameId);
+            const game = gamesDatabase.find(g => g.id === gameId);
+
+            if (index === -1) {
+                state.favorites.push(gameId);
+                showToast(`"${game.title}" añadido a favoritos`, true);
+            } else {
+                state.favorites.splice(index, 1);
+                showToast(`"${game.title}" eliminado de favoritos`, false);
+            }
+
+            localStorage.setItem("nexuspedia_favorites", JSON.stringify(state.favorites));
+            updateFavoritesBadge();
+            applyFilters();
+
+            // Si el modal está abierto para este juego, actualizar su botón también
+            const modalFavBtn = document.getElementById(`modal-fav-${gameId}`);
+            if (modalFavBtn) {
+                const isFav = state.favorites.includes(gameId);
+                modalFavBtn.innerHTML = isFav
+                    ? `<i class="fa-solid fa-heart text-pink-500"></i> Guardado en Favoritos`
+                    : `<i class="fa-regular fa-heart"></i> Añadir a Favoritos`;
+            }
+        }
+
+        function updateFavoritesBadge() {
+            document.getElementById("favCountBadge").textContent = state.favorites.length;
+        }
+
+        /**
+         * Notificación Toast no intrusiva
+         */
+        let toastTimeout;
+        function showToast(message, isAdded) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMessage");
+            const toastIcon = document.getElementById("toastIcon");
+
+            toastMsg.textContent = message;
+            toastIcon.className = isAdded
+                ? "fa-solid fa-heart text-pink-500"
+                : "fa-regular fa-heart text-slate-400";
+
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 2400);
+        }
+
+        /**
+         * Abre el Modal con la información enciclopédica completa
+         */
+        function openGameModal(gameId) {
+            const game = gamesDatabase.find(g => g.id === gameId);
+            if (!game) return;
+
+            const isFav = state.favorites.includes(game.id);
+            const modal = document.getElementById("gameModal");
+            const modalContent = document.getElementById("modalContent");
+
+            modalContent.innerHTML = `
+                <!-- Banner Superior del Modal -->
+                <div class="relative bg-gradient-to-r ${game.gradient} p-6 sm:p-8 overflow-hidden">
+                    <i class="fa-solid ${game.icon} absolute right-6 -bottom-6 text-9xl text-white/15 transform -rotate-12 pointer-events-none"></i>
+
+                    <div class="relative z-10 flex items-start justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-3">
+                                <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-xs font-bold border border-white/20">
+                                    Debut: ${game.year}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
+                                    ${game.genre} • ${game.subgenre}
+                                </span>
+                            </div>
+                            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight drop-shadow-md">
+                                ${game.title}
+                            </h2>
+                            <p class="text-white/90 text-sm sm:text-base mt-1 font-medium">
+                                Desarrollado por <strong>${game.developer}</strong> • Editado por <strong>${game.publisher}</strong>
+                            </p>
+                        </div>
+
+                        <button onclick="closeGameModal()" aria-label="Cerrar ficha"
+                            class="w-10 h-10 rounded-full bg-black/40 hover:bg-black/75 text-white flex items-center justify-center border border-white/20 transition-colors shrink-0 cursor-pointer">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cuerpo Scrolleable del Modal -->
+                <div class="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-6">
+
+                    <!-- Metadatos Rápidos -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-gamer-950/80 p-4 rounded-2xl border border-slate-800">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block mb-1">
+                                <i class="fa-solid fa-gamepad mr-1 text-cyan-400"></i> Plataformas Históricas y Actuales
+                            </span>
+                            <p class="text-sm text-slate-200 font-medium">${game.platformDetails}</p>
+                        </div>
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold block mb-1">
+                                <i class="fa-solid fa-trophy mr-1 text-amber-400"></i> Impacto Comercial y Alcance
+                            </span>
+                            <p class="text-sm text-emerald-400 font-bold">${game.sales}</p>
+                        </div>
+                    </div>
+
+                    <!-- Sinopsis e Historia -->
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-book-open text-indigo-400"></i> Sinopsis General
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                ${game.summary}
+                            </p>
+                        </div>
+                        <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700/50">
+                            <h3 class="font-display text-xl font-bold text-white flex items-center gap-2 mb-2">
+                                <i class="fa-solid fa-landmark text-cyan-400"></i> Historia y Evolución de la Franquicia
+                            </h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                ${game.history}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mecánicas y Modos de Juego -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-gamer-950/60 p-5 rounded-2xl border border-slate-800">
+                            <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 mb-3">
+                                <i class="fa-solid fa-gears text-emerald-400"></i> Mecánicas Principales
+                            </h3>
+                            <ul class="space-y-2.5">
+                                ${game.mechanics.map(m => `
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-300">
+                                        <i class="fa-solid fa-check-circle text-emerald-400 mt-1 shrink-0"></i>
+                                        <span>${m}</span>
+                                    </li>
+                                `).join("")}
+                            </ul>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-gamer-950/60 p-5 rounded-2xl border border-slate-800">
+                                <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 mb-2">
+                                    <i class="fa-solid fa-users-gear text-purple-400"></i> Modos de Juego Destacados
+                                </h3>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    ${game.modes}
+                                </p>
+                            </div>
+
+                            <div class="bg-gamer-950/60 p-5 rounded-2xl border border-slate-800">
+                                <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 mb-3">
+                                    <i class="fa-solid fa-star text-amber-400"></i> Personajes y Elementos Icónicos
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${game.characters.map(c => `
+                                        <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-200 text-xs font-semibold border border-slate-700">
+                                            ${c}
+                                        </span>
+                                    `).join("")}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Entregas Clave -->
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-white flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-timeline text-indigo-400"></i> Entregas Más Importantes e Hitos
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            ${game.keyEntries.map(entry => {
+                                const parts = entry.split(":");
+                                return `
+                                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60">
+                                        <div class="font-bold text-indigo-300 text-sm mb-1">${parts[0]}</div>
+                                        <div class="text-xs text-slate-300 leading-relaxed">${parts[1] || ""}</div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+
+                    <!-- Dato Curioso / Impacto Cultural -->
+                    <div class="bg-gradient-to-r from-indigo-950/80 to-purple-950/60 border border-indigo-500/30 p-4 sm:p-5 rounded-2xl flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-lg shrink-0 mt-0.5">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-indigo-300 text-base uppercase tracking-wide mb-1">
+                                Sabías que... • Dato Curioso e Impacto Cultural
+                            </h4>
+                            <p class="text-sm text-slate-200 leading-relaxed">
+                                ${game.trivia}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Barra Inferior de Acciones del Modal -->
+                    <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                        <button id="modal-fav-${game.id}" onclick="toggleFavorite(event, '${game.id}')"
+                            class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm flex items-center gap-2 border border-slate-700 transition-colors cursor-pointer">
+                            ${isFav
+                                ? '<i class="fa-solid fa-heart text-pink-500"></i> Guardado en Favoritos'
+                                : '<i class="fa-regular fa-heart"></i> Añadir a Favoritos'}
+                        </button>
+
+                        <button onclick="closeGameModal()"
+                            class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm transition-colors cursor-pointer">
+                            Cerrar Ficha
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeGameModal() {
+            const modal = document.getElementById("gameModal");
+            modal.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === "gameModal") {
+                closeGameModal();
+            }
+        }
+
+        // Cerrar modal con tecla Escape
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+                closeGameModal();
+            }
+        });
+    </script>
+</body>
+</html>
